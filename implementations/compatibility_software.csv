@@ -1,5 +1,6 @@
 Software,License,GUI / Coding,Compatible hardware,Repo,Publication
 [Zeiss Zen OAD](https://github.com/zeiss-microscopy/OAD/tree/master),Commercial,API,Zeiss LM microscopes ,https://github.com/zeiss-microscopy/OAD/tree/master,  
+[Zeiss ZEN API](https://github.com/zeiss-microscopy/OAD/tree/master/ZEN-API),Commercial (Python client Apache-2.0),API,Zeiss LM microscopes with ZEN (blue) / ZEN core 3.11+,https://github.com/zeiss-microscopy/OAD/tree/master/ZEN-API, 
 Nikon NIS-Elements Jobs module / macro language,Commercial,GUI and API,Nikon microscopes, , 
 Leica LAS-X,Commercial,GUI,Leica microscopes, , 
 Inscoper,Commercial,GUI and API,[Devices supported by Inscoper](https://www.inscoper.com/supported-devices/), , 
