@@ -26,6 +26,7 @@ We are in the process of updating the website, the following is not a complete l
 * Schaden, H. - Carl Zeiss Microscopy GmbH, Germany
 * Seidel, P. - Carl Zeiss Microscopy GmbH, Germany
 * Sisamakis, E. - PicoQuant GmbH, Rudower Chaussee 29, 12489 Berlin, Germany
+* [Stebler, M.](./members/profiles/SteblerM.md) - ScopeM, ETH Zurich, Zurich, Switzerland
 * Tewinkel, M. - Evident Europe GmbH, Germany
 * [Thomas, L.](./members/profiles/ThomasL.md) - ACQUIFER Imaging GmbH, Bruker NANO, Heidelberg, Germany
 * [Torro, R.](./members/profiles/TorroR.md) - INSCOPER SAS, Cesson-Sévigné, France
