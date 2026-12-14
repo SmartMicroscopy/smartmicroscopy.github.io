@@ -37,7 +37,7 @@ This page references smart-microscopy implementations for different manufacturer
   - https://github.com/scott-vision/CelFDrive
   - [UoW](https://warwick.ac.uk), [3i](https://www.intelligent-imaging.com)
   - [Scott Brooks](mailto:S.brooks.2@warwick.ac.uk)
-* - [The EnderScope  as an educational platform for Smart Microscopy](./implementations/academic/cnrs.md)
+* - [The EnderScope as an educational platform for Smart Microscopy](./implementations/academic/cnrs.md)
   - https://github.com/mutterer/enderscopy
   - [CNRS](https://www.ibmp.cnrs.fr)
   - [Jerome Mutterer](mailto:jerome.mutterer@cnrs.fr)
