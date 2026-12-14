@@ -21,6 +21,7 @@ chapters:
   - file: members/profiles/HalavatyiA
   - file: members/profiles/DiederichB
   - file: members/profiles/BrooksS
+  - file: members/profiles/SteblerM
 
 - file: implementations.md
   sections:
