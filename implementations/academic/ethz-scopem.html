@@ -1,0 +1,610 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>SmartMic: Agent-coded smart microscopy on a commercial ZEISS system &#8212; Smart Microscopy Working Group&#39;s Website</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=0915d2f8" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'implementations/academic/ethz-scopem';</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Inscoper" href="../industry/inscoper.html" />
+    <link rel="prev" title="PyCLM: programming-free, closed-loop microscopy for optogenetic stimulation" href="princeton.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="Smart Microscopy Working Group's Website - Home"/>
+    <script>document.write(`<img src="../../_static/logo.png" class="logo__image only-dark" alt="Smart Microscopy Working Group's Website - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../index.html">
+                    Smart Microscopy Working Group
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../members.html">Members of the Group</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../members/profiles/CamachoR.html">Rafael Camacho</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../members/profiles/PfanderC.html">Claudia Pfander</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../members/profiles/ThomasL.html">Laurent Thomas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../members/profiles/MartinC.html">Célia Martin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../members/profiles/BoucharebO.html">Otmane Bouchareb</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../members/profiles/DemeautisC.html">Claire Demeautis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../members/profiles/XiaF.html">Fei Xia</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../members/profiles/GuilbertT.html">Thomas Guilbert</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../members/profiles/TorroR.html">Rémy Torro</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../members/profiles/NorlinN.html">Nils Norlin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../members/profiles/HeilH.html">Hannah S. Heil</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../members/profiles/HinderlingL.html">Lucien Hinderling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../members/profiles/HalavatyiA.html">Aliaksandr Halavatyi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../members/profiles/DiederichB.html">Benedict Diederich</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../members/profiles/BrooksS.html">Scott Brooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../members/profiles/SteblerM.html">Michael Stebler</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../implementations.html">Available implementations</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="unibe.html">rtm-pymmcore: Automation of optogenetic targeting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cci-ug.html">Smart Microscopy as a Service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="uu.html">Outcome-driven microscopy to guide cell biology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="uow.html">CelFDrive: Multimodal AI-Assisted Microscopy for Detection of Rare Events</a></li>
+<li class="toctree-l2"><a class="reference internal" href="embl.html">Modular adaptive feedback microscopy workflows with AutoMicTools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cnrs.html">The EnderScope as an educational platform for Smart Microscopy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="princeton.html">PyCLM: programming-free, closed-loop microscopy for optogenetic stimulation</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">SmartMic: Agent-coded smart microscopy on a commercial ZEISS system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../industry/inscoper.html">Inscoper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../industry/zeiss.html">Open Application Development (OAD) in Zeiss ZEN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../industry/openUC2.html">ImSwitch for openUC2</a></li>
+
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../industry/cytely.html">Automation of spatial single-cell analysis with Cytely</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../industry/nikon.html">Visual programming for Smart Microscopy with NIS-Elements (Nikon)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../publications.html">Publications &amp; Outreach</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../trainingmaterials/index.html">Training Materials (in development)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../trainingmaterials/guidelines.html">Guidelines for contribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../trainingmaterials/modules.html">Smart microscopy training modules</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/SmartMicroscopy/smartmicroscopy.github.io" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/implementations/academic/ethz-scopem.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>SmartMic: Agent-coded smart microscopy on a commercial ZEISS system</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#specific-focus-and-scientific-questions-asked">Specific Focus and scientific questions asked</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#key-findings-and-innovations">Key findings and innovations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#methodology-and-implementation-details">Methodology and implementation details</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contributions-to-interoperability">Contributions to Interoperability</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limitations">Limitations</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="smartmic-agent-coded-smart-microscopy-on-a-commercial-zeiss-system">
+<h1>SmartMic: Agent-coded smart microscopy on a commercial ZEISS system<a class="headerlink" href="#smartmic-agent-coded-smart-microscopy-on-a-commercial-zeiss-system" title="Link to this heading">#</a></h1>
+<p><strong>Michael Stebler</strong>, ScopeM – Scientific Center for Optical and Electron Microscopy, ETH Zurich</p>
+<section id="specific-focus-and-scientific-questions-asked">
+<h2>Specific Focus and scientific questions asked<a class="headerlink" href="#specific-focus-and-scientific-questions-asked" title="Link to this heading">#</a></h2>
+<p>ScopeM is the microscopy core facility of ETH Zurich. Many facility users have questions that need smart microscopy (find the rare object, then image only that object at high resolution), but each question is usually a one-off: one user, one sample type, one run. Building a feedback pipeline used to need three skills at once: coding, live image analysis, and remote control of closed vendor software. That cost made custom smart-microscopy experiments impractical as a routine facility service.</p>
+<p>SmartMic asks whether an AI coding agent can take over the development work, so that a facility can go from a user’s question to an unattended, reviewed smart-microscopy run with a few hours of active development work, on a commercial microscope.</p>
+<div class="figure-like docutils">
+<p><img alt="SmartMic overview" src="../../_images/fig_01.svg" /></p>
+<p><strong>Fig. 1: How SmartMic fits between the user, the AI coding agent, ZEN and the microscope.</strong> The user sets up base experiments in the ZEN GUI and describes the experiment; the agent writes the experiment script and image analysis using SmartMic and its documentation; the user reviews the code and tests it on the microscope before any unattended run.</p>
+</div>
+</section>
+<section id="key-findings-and-innovations">
+<h2>Key findings and innovations<a class="headerlink" href="#key-findings-and-innovations" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>The agent is the developer, not the runtime.</strong> The agent writes ordinary, deterministic Python scripts and the image analysis. A person reviews the code and tests it on the microscope before any unattended run. Nothing is decided by a language model during acquisition.</p></li>
+<li><p><strong>A guard layer between agent and hardware.</strong> The raw ZEN-API is low-level, and mistakes are physical (crashed objective, broken immersion, bleached sample). SmartMic range-checks every argument before a hardware call, guards stage and focus moves, confirms arrival, puts a time limit on every call, and raises instead of returning values a script could ignore.</p></li>
+<li><p><strong>Documentation written for the agent.</strong> The repository ships the hardware and ZEN quirks and the safety rules as files the agent reads before writing code.</p></li>
+<li><p><strong>Results.</strong> Three unattended applications on a ZEISS Celldiscoverer 7. No run failed because of SmartMic; one run stopped when the DefiniteFocus hardware could no longer be initialised, and SmartMic ended it in a controlled way:</p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Application</p></th>
+<th class="head"><p>Pipeline</p></th>
+<th class="head"><p>Setup</p></th>
+<th class="head"><p>Imaging</p></th>
+<th class="head"><p>Imaged</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Spheroid scan (flat-bottom 96-well)</p></td>
+<td><p>5× widefield overview → 20× fast z-stack, bounding-box fit → 20× confocal z-stack of the box</p></td>
+<td><p>~8 h active (46 h elapsed)</p></td>
+<td><p>26 h (3 runs, 2 plates)</p></td>
+<td><p>69 spheroids in 87 wells</p></td>
+</tr>
+<tr class="row-odd"><td><p>Single-cell Airyscan (8-well slides)</p></td>
+<td><p>5× overview, pick nuclei → recentre at 40× → short confocal stack, find mid-plane → one Airyscan plane per cell</p></td>
+<td><p>2 h</p></td>
+<td><p>30 h</p></td>
+<td><p>2000+ cells</p></td>
+</tr>
+<tr class="row-even"><td><p>U-bottom spheroid scan (96-well U-bottom)</p></td>
+<td><p>focus from 2.5× brightfield z-sweep → find spheroid → 10× fast LSM stack, box fit → 10× LSM of the box</p></td>
+<td><p>5 h</p></td>
+<td><p>42 h</p></td>
+<td><p>170+ spheroids</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>“Setup” is the active development time from idea to a running pipeline; for the spheroid scan, the elapsed time is given in brackets.</p>
+<p>For the spheroid scan, the first agent-written file and the first complete run on one well were 46 h apart, with about 8 h of active work; the first plate-scale run followed 7 days after the start. Before production, 23 test runs were logged. The project-specific code is 574 lines for acquisition and 1,056 lines for in-loop analysis, on top of the SmartMic library (2,418 lines in 11 modules).</p>
+</section>
+<section id="methodology-and-implementation-details">
+<h2>Methodology and implementation details<a class="headerlink" href="#methodology-and-implementation-details" title="Link to this heading">#</a></h2>
+<p>SmartMic is a Python wrapper around the ZEISS ZEN gRPC API (ZEN-API). Its synchronous entry point exposes short calls for stage, focus (DefiniteFocus, software autofocus), objectives and optovar, experiments, and tray load/eject. Base experiments (channels, lasers, detectors) are set up by hand in the ZEN GUI; SmartMic only changes what a run needs (positions, tile regions, z-range). Where the ZEN-API does not yet reach a setting, SmartMic edits the ZEN experiment file (<code class="docutils literal notranslate"><span class="pre">.czexp</span></code>) and refuses files that would be unrunnable or unsafe. This is a stopgap: <code class="docutils literal notranslate"><span class="pre">.czexp</span></code> is an internal ZEISS format that is not meant to be modified, so SmartMic moves each setting to the API as ZEISS makes it available. Positions, z-stack range and saving and running experiments are covered by newer ZEN-API versions and will move first. The functions still missing (among them the LSM scan field and speed, editing tile regions, the z-stack reference mode, the focus strategy, and validating an experiment before it runs) are listed in an <a class="reference external" href="https://github.com/Mike587/SmartMic/issues/1">open exchange with ZEISS</a>.</p>
+<p>Image analysis lives in separate repositories with their own environments and is called per position, returning targets as stage coordinates. Each run writes a log, one record per position (so a rerun continues where it stopped), and a version record with the SmartMic commit, the ZEN, gateway and <code class="docutils literal notranslate"><span class="pre">zen_api</span></code> versions, and the commits of the project and analysis code. Tests run in two tiers: offline unit tests against a fake microscope, and opt-in hardware tests on the live system.</p>
+<p>A complete reference project (overview → nuclei detection → confocal z-stacks of selected nuclei on a 384-well plate) is included and runs as an offline dry run. Code: <a class="github reference external" href="https://github.com/Mike587/SmartMic">Mike587/SmartMic</a></p>
+</section>
+<section id="contributions-to-interoperability">
+<h2>Contributions to Interoperability<a class="headerlink" href="#contributions-to-interoperability" title="Link to this heading">#</a></h2>
+<p>SmartMic builds on a vendor API rather than custom drivers, so its main contribution is a record of what a smart-microscopy layer needs from a commercial system: which functions are reachable through the API, which are not (and need workarounds such as editing experiment files), and which hardware behaviours a safe controller must handle (immersion, parfocality and parcentricity offsets, focus-device faults). These cases are useful input for a vendor-neutral specification of smart-microscopy functions.</p>
+<p>SmartMic also separates a small set of guarded device calls from the agent-written experiment logic. A next step towards portable experiments is to describe the acquisitions in a standardised, vendor-neutral format such as <a class="reference external" href="https://pymmcore-plus.github.io/useq-schema/">useq-schema</a>, so that the same experiment could run on other systems that support it.</p>
+</section>
+<section id="limitations">
+<h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>So far tested on one microscope (ZEISS Celldiscoverer 7) and one ZEN version (3.13); some safety constants are specific to this setup. SmartMic uses the vendor-wide ZEN-API and is being developed towards all ZEN (blue)-controlled microscopes.</p></li>
+<li><p>ZEN and the ZEN-API gateway need Windows on the microscope PC. SmartMic talks to them over gRPC, so it can also run on another computer, e.g. under Linux, and control the microscope over the network; the provided environment currently targets Windows.</p></li>
+<li><p>Base acquisition settings are made by hand in ZEN; SmartMic does not create them from scratch.</p></li>
+<li><p>SmartMic has no numbered releases yet, so its functions may still change; each run records the exact SmartMic commit it used.</p></li>
+<li><p>Most code is written by an AI agent under human direction; review and testing on the microscope remain essential.</p></li>
+<li><p>Not a ZEISS product and not endorsed by Carl Zeiss AG.</p></li>
+</ul>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./implementations/academic"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="princeton.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">PyCLM: programming-free, closed-loop microscopy for optogenetic stimulation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../industry/inscoper.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Inscoper</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#specific-focus-and-scientific-questions-asked">Specific Focus and scientific questions asked</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#key-findings-and-innovations">Key findings and innovations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#methodology-and-implementation-details">Methodology and implementation details</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contributions-to-interoperability">Contributions to Interoperability</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limitations">Limitations</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Smart Microscopy Working Group
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
