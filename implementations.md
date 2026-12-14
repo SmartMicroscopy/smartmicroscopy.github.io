@@ -45,6 +45,10 @@ This page references smart-microscopy implementations for different manufacturer
   - https://github.com/Harrison-Oatman/PyCLM
   - [Princeton](https://toettcherlab.scholar.princeton.edu)
   - [Jared Toettcher](mailto:toettcher@princeton.edu)
+* - [SmartMic: agent-coded smart microscopy on ZEISS ZEN (blue) microscopes](./implementations/academic/ethz-scopem.md)
+  - https://github.com/Mike587/SmartMic
+  - [ScopeM, ETH Zurich](https://scopem.ethz.ch)
+  - Michael Stebler
 ```
 
 ## Industry implementations
